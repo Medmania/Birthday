@@ -10,7 +10,10 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="For Meera — open at midnight">
 <meta property="og:description" content="Something small, made only for you.">
-<meta property="og:image" content="https://example.com/preview.jpg">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<!-- when you host it, change preview.jpg above to the full https:// address of the same file -->
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,10 +82,6 @@ body.locked .music{opacity:0;pointer-events:none}
 .lk-title em{font-style:italic;color:var(--gold-soft)}
 .lk-sub{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,244,232,.6);margin:14px 0 0}
 .lk-sub span{color:var(--gold-soft)}
-.lk-pv{margin-top:16px;background:none;border:1px solid rgba(232,192,122,.32);color:rgba(255,246,230,.6);
-  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:10px 18px;border-radius:99px;
-  cursor:pointer;font-family:inherit;transition:.25s}
-.lk-pv:active{transform:scale(.96);background:rgba(232,192,122,.12)}
 .lk-note{font-size:11px;color:rgba(255,244,232,.42);margin:10px 0 0;min-height:14px}
 
 .envwrap{margin:26px 0 8px;padding:84px 0 0}
@@ -381,7 +380,6 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
     <div><b id="cdS">00</b><i>secs</i></div>
   </div>
   <p class="lk-sub" id="lkSub">opens at midnight &middot; <span id="dateline">24 December</span></p>
-  <button class="lk-pv" id="pvBtn">preview it now</button>
   <p class="taphint" id="taphint" hidden>tap the envelope</p>
   <p class="lk-note" id="lkNote"></p>
 </div>
@@ -1142,11 +1140,6 @@ $("#dateline").addEventListener("click", function(){
   }
 });
 
-$("#pvBtn").addEventListener("click", function(){
-  setReady(false);
-  this.style.display = "none";
-  $("#lkNote").textContent = "preview \u2014 the version you send stays locked till midnight";
-});
 function openGift(){
   if(!isReady || opened) return;
   opened = true;
@@ -1785,6 +1778,6 @@ $("#savecard").addEventListener("click", function(){
 
 })();
 </script>
-<footer style="position:fixed;left:0;right:0;bottom:4px;text-align:center;font-size:9px;letter-spacing:.14em;color:rgba(255,246,230,.22);z-index:30;pointer-events:none;text-transform:uppercase">preview build · 20 dec 2026</footer>
+<footer style="position:fixed;left:0;right:0;bottom:4px;text-align:center;font-size:9px;letter-spacing:.14em;color:rgba(255,246,230,.22);z-index:30;pointer-events:none;text-transform:uppercase">demo v9 · 20 dec 2026</footer>
 </body>
 </html>
