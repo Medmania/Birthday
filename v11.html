@@ -640,7 +640,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 
 <!-- 3 gallery -->
 <section class="ch" id="gallery"><div class="wrap">
-  <div class="eyebrow rv">hamari chhe yaadein</div>
+  <div class="eyebrow rv">hamari yaadein</div>
   <h2 class="ttl rv rz" style="--d:.1s">Yaadon ki album</h2>
   <div class="gal" id="gal"></div>
   <div class="galdots" id="galdots"></div>
@@ -929,12 +929,11 @@ var CONFIG = {
   /* add  src: "photos/one.jpg"  to any entry to use a real photo; without src a drawn placeholder shows */
   /* drop your photos in a folder called photos/ next to this page, then fill src */
   timeline: [
-    { src: "", d: "12 March 2023", c: "You were arguing with the auto driver over twenty rupees. I fell somewhere around fifteen." },
-    { src: "", d: "8 July 2023", c: "The monsoon cancelled everything. We sat at the bus stop for two hours. Best plan that ever failed." },
-    { src: "", d: "Diwali, 2024", c: "You lit every diya in the house before letting me light even one." },
-    { src: "", d: "16 August 2024", c: "The power cut, one candle on the floor, the two of us doing absolutely nothing." },
-    { src: "", d: "3 February 2025", c: "You cried at the wedding video of people you have never met. I decided right there." },
-    { src: "", d: "Aaj", c: "Still here. Still choosing you, every single morning." }
+    { src: "photos/p1.jpg", d: "", c: "The day we climbed to the waterfall, and you still looked better than the view." },
+    { src: "photos/p2.jpg", d: "", c: "You laughing at something I said two minutes ago, in a shop we did not need to enter." },
+    { src: "photos/p3.jpg", d: "", c: "Jhumkas on, pretending you were not posing. I was not going to let you win that." },
+    { src: "photos/p4.jpg", d: "", c: "The mirror outside, and the two of us refusing to leave." },
+    { src: "photos/p5.jpg", d: "", c: "The teddy came home with us. You held it the whole way back." }
   ],
 
   quiz: [
@@ -2659,6 +2658,7 @@ $("#spinBtn").addEventListener("click", function(){
   function open(it){
     img.src = it.src || polaroidArt(it.i || 0);
     dt.textContent = it.d || "";
+    dt.style.display = it.d ? "" : "none";
     cap.textContent = it.c || "";
     mem.classList.add("on");
   }
