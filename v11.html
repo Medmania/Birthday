@@ -208,7 +208,14 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 .gal::before,.gal::after{content:"";flex:0 0 calc((100vw - var(--pw)) / 2 - 8px)}
 .pol{flex:0 0 var(--pw);margin:0 8px;scroll-snap-align:center;transition:opacity .2s;will-change:transform}
 .pol .frame{background:#fdf6ea;padding:10px 10px 14px;border-radius:3px;box-shadow:0 18px 44px rgba(20,4,10,.55)}
-.pol img{display:block;width:100%;aspect-ratio:320/270;object-fit:cover;border-radius:2px;background:#eadcc8}
+.pol img{display:block;width:100%;aspect-ratio:320/270;object-fit:cover;border-radius:2px;background:#eadcc8;transform:scale(1.02);transition:filter .4s}
+.pol img{animation:kenburns 22s ease-in-out infinite alternate}
+.pol:nth-child(2n) img{animation-name:kenburns2}
+.pol:nth-child(3n) img{animation-name:kenburns3}
+@keyframes kenburns{0%{transform:scale(1.04) translate(0,0)}100%{transform:scale(1.16) translate(-2.5%,-2%)}}
+@keyframes kenburns2{0%{transform:scale(1.05) translate(2%,0)}100%{transform:scale(1.17) translate(-1%,2.5%)}}
+@keyframes kenburns3{0%{transform:scale(1.03) translate(-1.5%,1.5%)}100%{transform:scale(1.15) translate(2%,-2.5%)}}
+@media (prefers-reduced-motion:reduce){.pol img{animation:none!important;transform:none}}
 .pol .cap{color:#5a2a34;font-size:13.5px;line-height:1.45;margin:10px 4px 0;font-family:var(--serif);font-style:italic;text-align:left;min-height:78px}
 .pol .date{display:block;font-style:normal;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#a8808a;margin-bottom:4px;font-family:var(--sans)}
 .galdots{display:flex;gap:7px;justify-content:center}
@@ -493,7 +500,9 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 #mem{position:fixed;inset:0;z-index:95;display:none;background:rgba(8,1,5,.975);overflow:auto;
   padding:calc(24px + var(--safe-t)) 18px calc(24px + var(--safe-b))}
 #mem.on{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:fadeIn .45s ease}
-#mem img{max-width:100%;max-height:60vh;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#mem img{max-width:100%;max-height:60vh;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6);
+  animation:memZoom 14s ease-out forwards}
+@keyframes memZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 #mem .md{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:20px}
 #mem .mc{font-family:var(--serif);font-size:17px;line-height:1.65;text-align:center;max-width:340px;margin-top:10px}
 #mem .mx{position:absolute;top:calc(14px + var(--safe-t));right:14px;width:38px;height:38px;border-radius:99px;
@@ -653,7 +662,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
   <div class="eyebrow rv">ek purani baat-cheet</div>
   <h2 class="ttl rv" style="--d:.1s">Humari chat, approximately</h2>
   <div class="phone rv" style="--d:.2s">
-    <div class="ph-head"><span class="av" id="chatAv">A</span><span><b class="meName">Aarav</b><i id="chatStatus">online</i></span></div>
+    <div class="ph-head"><span class="av" id="chatAv">A</span><span><b class="meName">Ankit</b><i id="chatStatus">online</i></span></div>
     <div class="ph-body" id="chatBody"></div>
     <div class="ph-foot" id="chatFoot">&middot;&middot;&middot;</div>
   </div>
@@ -822,7 +831,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
   <h2 class="ttl rv" style="--d:.1s">Ek chitthi</h2>
   <div class="letter rv" id="letter" style="--d:.2s">
     <div id="paras"></div>
-    <div class="sig" id="sig"><span id="sigName">Aarav</span></div>
+    <div class="sig" id="sig"><span id="sigName">Ankit</span></div>
   </div>
   <div class="tapnote" id="tapnote">tap the letter to read it all at once</div>
 </div></section>
@@ -873,7 +882,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
     <div class="c2">HAPPY BIRTHDAY</div>
     <div class="c3 herName">Meera</div>
     <div class="c4">I would do the whole year again just to get to this day with you.</div>
-    <div class="c5 meName">Aarav</div>
+    <div class="c5 meName">Ankit</div>
     <div class="c6">हमेशा तुम्हारा</div>
     <div class="shine"></div>
   </div></div></div>
@@ -896,7 +905,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
    ============================================================ */
 var CONFIG = {
   her: "Meera",
-  me: "Aarav",
+  me: "Ankit",
   birthday: "2026-12-24",
   /* the page stays locked behind a countdown until this moment (India time) */
   unlockAt: "2026-12-24T00:00:00+05:30",
@@ -918,6 +927,7 @@ var CONFIG = {
   ],
 
   /* add  src: "photos/one.jpg"  to any entry to use a real photo; without src a drawn placeholder shows */
+  /* drop your photos in a folder called photos/ next to this page, then fill src */
   timeline: [
     { src: "", d: "12 March 2023", c: "You were arguing with the auto driver over twenty rupees. I fell somewhere around fifteen." },
     { src: "", d: "8 July 2023", c: "The monsoon cancelled everything. We sat at the bus stop for two hours. Best plan that ever failed." },
