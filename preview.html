@@ -913,7 +913,7 @@ var CONFIG = {
   me: "Ankit",
   birthday: "2026-12-24",
   /* the page stays locked behind a countdown until this moment (India time) */
-  unlockAt: "2026-12-24T00:00:00+05:30",
+  unlockAt: "2026-12-26T00:00:00+05:30",
   songUrl: "tum-se-hi.mp3",
   songLabel: "tum se hi",
   /* record yourself and drop the file next to this page, then set the name here */
@@ -1115,9 +1115,9 @@ $("#sigName").textContent = CONFIG.me;
 document.title = "For " + CONFIG.her;
 $("#musiclbl").textContent = CONFIG.songLabel;
 (function(){
-  var p = CONFIG.birthday.split("-");
   var M = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  $("#dateline").textContent = parseInt(p[2], 10) + " " + M[parseInt(p[1], 10) - 1];
+  var up = CONFIG.unlockAt.slice(0, 10).split("-");
+  $("#dateline").textContent = parseInt(up[2], 10) + " " + M[parseInt(up[1], 10) - 1];
 })();
 
 /* ============================================================
