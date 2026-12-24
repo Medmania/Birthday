@@ -713,14 +713,6 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 </div></section>
 
 <!-- chai -->
-<section class="ch" id="chai"><div class="wrap">
-  <div class="eyebrow rv">chai ka waqt</div>
-  <h2 class="ttl rv" style="--d:.1s">Chai dalo, please</h2>
-  <div class="cups" id="cups"></div>
-  <button class="btn ghost holdbtn" id="pourBtn" style="max-width:240px"><span class="fill"></span>hold to pour</button>
-  <div class="wish on" id="chaiMsg" style="min-height:48px"></div>
-</div></section>
-
 <!-- stars -->
 <section class="ch" id="stars"><div class="wrap">
   <div class="eyebrow rv">aasmaan ke neeche</div>
@@ -833,19 +825,6 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 </div></section>
 
 <!-- wheel -->
-<section class="ch" id="voicech"><div class="wrap">
-  <div class="eyebrow rv">meri awaaz</div>
-  <h2 class="ttl rv" style="--d:.08s">Sunnogi ek baar?</h2>
-  <p class="sub rv" style="--d:.14s">Kuch cheezein likh ke theek nahi lagti. Yeh press karo.</p>
-  <div class="vm rv" id="vm" style="--d:.2s">
-    <button id="vmPlay" aria-label="Play the voice message">&#9654;</button>
-    <div class="vbody">
-      <div class="vt" id="vmLabel"></div>
-      <div class="bars" id="vmBars"></div>
-    </div>
-  </div>
-</div></section>
-
 <section class="ch" id="wheel"><div class="wrap">
   <div class="eyebrow rv">kismat ka chakkar</div>
   <h2 class="ttl rv" style="--d:.1s">Ek ghuma ke dekho</h2>
@@ -1008,17 +987,16 @@ var CONFIG = {
     { l: "times I would do it all again", val: "\u221e" }
   ],
   chat: [
-    { w: "a", t: "you up?" },
-    { w: "m", t: "no" },
-    { w: "m", t: "yes" },
-    { w: "a", t: "i have a question" },
-    { w: "m", t: "5 min" },
-    { w: "a", t: "that means 40" },
-    { w: "m", t: "it means 5" },
-    { w: "a", t: "you said that 40 minutes ago" },
-    { w: "m", t: "rude." },
-    { w: "a", t: "happy birthday, by the way" },
-    { w: "a", t: "i love you. that was not a question" }
+    { w: "m", t: "Hello" },
+    { w: "a", t: "Hello baby" },
+    { w: "m", t: "ky kr rhe ho" },
+    { w: "a", t: "kuch nhi baby" },
+    { w: "a", t: "Tm ky kr rha h" },
+    { w: "m", t: "Phn chla rha tha, ab sone ja rha h" },
+    { w: "a", t: "Thk h baby so ja." },
+    { w: "a", t: "Byeee, Goodnight" },
+    { w: "m", t: "luv u kon bolega" },
+    { w: "a", t: "Luv uuuuu\ud83d\ude18\ud83d\ude18\ud83d\ude18\ud83d\ude18" }
   ],
   chatReplies: [
     { t: "i love you too", r: "i know. i just like hearing it." },
@@ -2447,6 +2425,7 @@ visHandlers.wrapped = function(v){ if(!v) clearTimeout(wr.timer); else if(wrStar
 var cups = [], chai = { cur: 0, pouring: false, last: 0, sfxT: 0 };
 (function buildChai(){
   var box = $("#cups");
+  if(!box) return;
   ["tumhara", "mera"].forEach(function(name, c){
     var d = document.createElement("div"); d.className = "cup" + (c ? " h" : "");
     d.innerHTML = '<div class="steam"><i></i><i></i><i></i></div>' +
@@ -2502,6 +2481,7 @@ function chaiFull(){
 }
 (function(){
   var b = $("#pourBtn");
+  if(!b) return;
   b.addEventListener("pointerdown", chaiStart);
   ["pointerup", "pointercancel", "pointerleave"].forEach(function(ev){ b.addEventListener(ev, chaiStop); });
   b.addEventListener("contextmenu", function(e){ e.preventDefault(); });
@@ -2673,7 +2653,9 @@ $("#spinBtn").addEventListener("click", function(){
 
 /* ---------- the voice message ---------- */
 (function voiceMessage(){
-  var url = CONFIG.voiceUrl, box = $("#vm"), btn = $("#vmPlay"), lbl = $("#vmLabel"), bars = $("#vmBars");
+  var url = CONFIG.voiceUrl, box = $("#vm");
+  if(!box) return;
+  var btn0 = $("#vmPlay"), btn = $("#vmPlay"), lbl = $("#vmLabel"), bars = $("#vmBars");
   for(var i = 0; i < 28; i++){
     var b = document.createElement("i");
     b.style.height = (18 + Math.random() * 62) + "%";
