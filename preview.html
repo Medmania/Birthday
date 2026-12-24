@@ -1378,9 +1378,20 @@ $("#music").addEventListener("click", function(){
     musicOn = false; this.classList.remove("on"); $("#musiclbl").textContent = "music off";
     fadeTo(0, 400); setTimeout(function(){ if(!musicOn && audio) audio.pause(); }, 420);
   } else playMusic(.45, 1600);
-  $("#eqbars").classList.toggle("on", musicOn);
+  var eb2 = $("#eqbars"); if(eb2) eb2.classList.toggle("on", musicOn);
   soundMuted = !musicOn && !!CONFIG.songUrl && false;
 });
+var musicEnded = false;
+function endMusic(){
+  if(musicEnded || !audio) return;
+  musicEnded = true;
+  musicOn = false;
+  $("#music").classList.remove("on");
+  $("#musiclbl").textContent = "the end";
+  var eb = $("#eqbars"); if(eb) eb.classList.remove("on");
+  fadeTo(0, 2600);
+  setTimeout(function(){ if(audio && !musicOn){ try{ audio.pause(); }catch(e){} } }, 2700);
+}
 function startMusicOnce(){
   if(musicWanted || musicOn || !CONFIG.songUrl) return;
   musicWanted = true;
@@ -2079,6 +2090,7 @@ function buildScratch(){
    finale: fireworks, 3D card, save, replay
    ============================================================ */
 function finaleEnter(){
+  endMusic();
   fireworks(7, 480);
   confRain(3000);
   finaleTimer = setInterval(function(){
