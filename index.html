@@ -602,7 +602,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
   <div class="garland" id="garland"></div>
   <div class="hero-in">
     <div class="eyebrow deva">जन्मदिन मुबारक</div>
-    <h1 class="hero-h"><span class="h-line" id="hT1"></span><span class="hero-name herName" id="herName">Nikita</span></h1>
+    <h1 class="hero-h"><span class="h-line" id="hT1"></span><span class="hero-name" id="herName">Baby</span></h1>
     <p class="hero-sub" id="hSub"></p>
   </div>
   <div class="scrollhint">scroll<i></i></div>
@@ -648,13 +648,6 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 </div></section>
 
 <!-- numbers -->
-<section class="ch" id="numbers"><div class="wrap">
-  <div class="eyebrow rv">ginti, thodi si</div>
-  <h2 class="ttl rv" style="--d:.1s">Hum, aankdon mein</h2>
-  <p class="lead rv" style="--d:.2s">Meri apni, bilkul unaudited ginti se.</p>
-  <div class="stats" id="stats"></div>
-</div></section>
-
 <div class="marq m2" id="mq2" aria-hidden="true"><div class="marq-in"></div></div>
 
 <!-- chat -->
@@ -703,7 +696,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 <!-- 6 confessions -->
 <section class="ch" id="confessions"><div class="wrap">
   <div class="eyebrow rv">jo maine kabhi kaha hi nahi</div>
-  <h2 class="ttl rv rr" style="--d:.1s">Teen sach</h2>
+  <h2 class="ttl rv rr" style="--d:.1s">Do sach</h2>
   <div class="confess rv" id="confess" style="--d:.2s"></div>
 </div></section>
 
@@ -938,8 +931,7 @@ var CONFIG = {
 
   confessions: [
     { h: "Main romantic nahi hoon", p: "Tum hamesha se romantic chahati thi. Main aaj tak seekh nahi paya. Ye website bhi usi koshish ka ek hissa hai \u2014 main jaanta hoon ye woh nahi hai jo tum chahti thi, par main try kar raha hoon." },
-    { h: "Plans cancel karne wala zyadatar main hoon", p: "Zyadatar plans mere side se cancel hue. Tumne shikayat ki, maine excuses diye. Sach ye hai ki main us waqt bhi jaana chahta tha, bas bolna nahi aaya." },
-    { h: "Ladai ka record", p: "Pehli ladai yaad nahi. Baaki saari yaad hain. Tum zyada ladti ho, par manane mein bhi tum hi aage rehti ho. Mujhe ye farq hamesha ajeeb aur pyara dono lagta hai." }
+    { h: "Plans cancel karne wala zyadatar main hoon", p: "Zyadatar plans mere side se cancel hue. Tumne shikayat ki, maine excuses diye. Sach ye hai ki main us waqt bhi jaana chahta tha, bas bolna nahi aaya." }
   ],
 
   promises: [
@@ -1427,7 +1419,7 @@ var ioRv = ("IntersectionObserver" in window) ? new IntersectionObserver(functio
 $$(".rv").forEach(function(el){ if(ioRv) ioRv.observe(el); else el.classList.add("in"); });
 
 var hooked = {}, finaleVisible = false, finaleTimer = null;
-var hooks = { numbers: function(){ numbersEnter(); }, chat: function(){ chatEnter(); }, wrapped: function(){ wrappedEnter(); }, stars: function(){}, balloons: riseBalloons, letterch: letterStart, coupons: buildScratch, finale: finaleEnter };
+var hooks = { chat: function(){ chatEnter(); }, wrapped: function(){ wrappedEnter(); }, stars: function(){}, balloons: riseBalloons, letterch: letterStart, coupons: buildScratch, finale: finaleEnter };
 var ioHook = ("IntersectionObserver" in window) ? new IntersectionObserver(function(es){
   es.forEach(function(en){
     var id = en.target.id;
@@ -1549,7 +1541,7 @@ function heroIn(){
   var hero = $("#hero");
   hero.classList.add("on");
   setTimeout(function(){
-    typeInto($("#hT1"), "Happy birthday,", 70, function(){
+    typeInto($("#hT1"), "Happy Birthday", 70, function(){
       hero.classList.add("name-on");
       fireworks(3, 420);
       confRain(2200);
@@ -2276,6 +2268,7 @@ scrollFx = function(){
 (function buildNumbers(){
   var days = Math.max(0, Math.floor((Date.now() - new Date(CONFIG.since + "T00:00:00+05:30").getTime()) / 864e5));
   var box = $("#stats");
+  if(!box) return;
   CONFIG.numbers.forEach(function(it, i){
     var target = it.days ? days : it.per ? Math.round(days * it.per) : null;
     var d = document.createElement("div"); d.className = "stat" + (i === 0 ? " big" : "");
