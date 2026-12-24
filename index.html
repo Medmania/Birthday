@@ -849,17 +849,10 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 </div></section>
 
 <!-- 9 promises -->
-<section class="ch" id="promisech"><div class="wrap">
-  <div class="eyebrow rv">agle saal</div>
-  <h2 class="ttl rv rl" style="--d:.1s">Chhe cheezein, sirf tumhare saath</h2>
-  <p class="lead rv" style="--d:.2s">Jo tumhara &ldquo;haan&rdquo; hai, uspe tick lagao.</p>
-  <div class="promises rv" id="promises" style="--d:.3s"></div>
-</div></section>
-
 <!-- 10 coupons -->
 <section class="ch" id="coupons"><div class="wrap">
-  <div class="eyebrow rv">thode se vaade</div>
-  <h2 class="ttl rv rz" style="--d:.1s">Inhe khurach kar dekho</h2>
+  <div class="eyebrow rv">aage kya</div>
+  <h2 class="ttl rv rz" style="--d:.1s">Scratch cards &mdash; Future</h2>
   <p class="lead rv" style="--d:.2s">Koi expiry nahi. Claim karo, code ka screenshot bhejo.</p>
   <div class="scratchgrid" id="scratchgrid"></div>
 </div></section>
@@ -991,11 +984,11 @@ var CONFIG = {
   ],
 
   coupons: [
-    { t: "Trampoline park", s: "Agle saal. Ab main bahana nahi banaunga." },
-    { t: "Escape room", s: "Ek ghanta. Tum solve karo, main daru." },
-    { t: "Kashmir planning night", s: "Maps, chai, aur ek notebook. Aaj raat." },
-    { t: "Shaheed Park, no phone", s: "Ek shaam sirf hum dono." },
-    { t: "Ek din main romantic hoon", s: "Tum guide karna. Main follow karunga." }
+    { t: "Trampoline park chlenge", s: "Agle saal. Ab koi bahana nahi." },
+    { t: "Escape room chlenge", s: "Ek ghanta. Tum solve karo, main daru." },
+    { t: "Acha sa airbnb, jacuzzi wala", s: "Romantic wala. Tum choose karna, main book karunga." },
+    { t: "Candle light dinner, private", s: "Table alag, phone silent, sirf hum dono." },
+    { t: "Kashmir ya Goa chlenge", s: "PG milne ke baad. Pakka." }
   ],
 
   /* ---------- v7 content (new copy written in your voice: please edit anything that is not true) ---------- */
@@ -2026,6 +2019,7 @@ $("#letter").addEventListener("click", function(){
    ============================================================ */
 (function buildPromises(){
   var wrap = $("#promises");
+  if(!wrap) return;
   CONFIG.promises.forEach(function(txt, i){
     var d = document.createElement("div"); d.className = "pr";
     var done = !!lsGet("bd3_pr_" + i);
