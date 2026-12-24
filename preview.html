@@ -674,15 +674,6 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 </div></section>
 
 <!-- 4 song -->
-<section class="ch" id="song"><div class="wrap">
-  <div class="eyebrow rv">hamara soundtrack</div>
-  <h2 class="ttl rv" style="--d:.1s">Chhe gaane, chhe yaadein</h2>
-  <div class="vinylbig rv" id="vinylbig" style="--d:.2s"></div>
-  <div class="pills" id="pills"></div>
-  <div class="songtitle"><span id="songTitle"></span><span class="eqbars" id="eqbars"><i></i><i></i><i></i><i></i></span></div>
-  <p class="karaoke" id="karaoke"></p>
-</div></section>
-
 <!-- 5 nine things -->
 <section class="ch" id="notes"><div class="wrap">
   <div class="eyebrow rv">chhoti chhoti baatein</div>
@@ -1466,7 +1457,7 @@ var ioRv = ("IntersectionObserver" in window) ? new IntersectionObserver(functio
 $$(".rv").forEach(function(el){ if(ioRv) ioRv.observe(el); else el.classList.add("in"); });
 
 var hooked = {}, finaleVisible = false, finaleTimer = null;
-var hooks = { numbers: function(){ numbersEnter(); }, chat: function(){ chatEnter(); }, wrapped: function(){ wrappedEnter(); }, stars: function(){}, balloons: riseBalloons, song: songEnter, letterch: letterStart, coupons: buildScratch, finale: finaleEnter };
+var hooks = { numbers: function(){ numbersEnter(); }, chat: function(){ chatEnter(); }, wrapped: function(){ wrappedEnter(); }, stars: function(){}, balloons: riseBalloons, letterch: letterStart, coupons: buildScratch, finale: finaleEnter };
 var ioHook = ("IntersectionObserver" in window) ? new IntersectionObserver(function(es){
   es.forEach(function(en){
     var id = en.target.id;
