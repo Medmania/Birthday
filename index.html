@@ -676,7 +676,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
   <p class="lead rv" style="--d:.2s">Har ek ke andar ek wajah chhupi hai.</p>
   <div class="field" id="balfield"></div>
   <div class="glass" id="balGlass"><p id="revealText"></p></div>
-  <div class="count" id="count">0 of 8</div>
+  <div class="count" id="count">0 of 7</div>
 </div></section>
 
 <!-- 3 gallery -->
@@ -1745,6 +1745,7 @@ renderQ();
 var BAL_PAL = [["#ff8aa0","#c93a5c"],["#ffd27a","#e0952f"],["#ff9d6b","#c2481d"],["#f6d3da","#c9718a"],
                ["#ffe3a6","#d9a95e"],["#ff7d8a","#a82a44"],["#ffb27a","#d9781f"],["#fbd7e0","#d98a9e"]];
 var popped = 0, curType = null;
+setTimeout(function(){ var c = $("#count"); if(c) c.textContent = "0 of " + CONFIG.reasons.length; }, 0);
 (function buildBalloons(){
   var f = $("#balfield"), offs = [0, 24, 8, 32, 16, 4, 28, 12];
   CONFIG.reasons.forEach(function(msg, i){
