@@ -561,8 +561,9 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
   border:2px solid rgba(255,246,230,.8);opacity:0;pointer-events:none;z-index:80}
 .bowring.on{animation:bowRing 1s ease-out forwards}
 #bowHeart{transform-box:fill-box;transform-origin:center}
-#bowHeart.hit{animation:bowHeartHit .7s cubic-bezier(.2,.9,.3,1.4)}
-@keyframes bowHeartHit{0%{transform:scale(1)}38%{transform:scale(1.28)}100%{transform:scale(1)}}
+#bowHeart.hit{animation:bowHeartHit 1.1s ease-out}
+#bowHeart.hit{fill:rgba(224,169,74,.16)}
+@keyframes bowHeartHit{0%{transform:scale(1);stroke-width:.85}40%{transform:scale(1.08);stroke-width:1.5}100%{transform:scale(1);stroke-width:.85}}
 @keyframes bowRing{0%{transform:scale(.4);opacity:.85}100%{transform:scale(3.4);opacity:0}}
 
 /* ================= HEART TREE ================= */
@@ -579,9 +580,9 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 .treetext{margin-top:10px}
 .treetext div{opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease}
 .treetext div.on{opacity:1;transform:none}
-.tt1{font-family:var(--serif);font-style:italic;font-size:13px;letter-spacing:.02em;color:rgba(255,246,230,.85)}
-.tt2{font-family:var(--hand);font-size:40px;line-height:1.1;color:#ff9db1;margin-top:4px}
-.tt3{font-family:var(--serif);font-style:italic;font-size:13px;color:rgba(255,246,230,.75);margin-top:6px}
+.tt1{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(224,169,74,.85)}
+.tt2{font-family:var(--serif);font-size:31px;line-height:1.2;color:#f7dfae;margin-top:6px;letter-spacing:.01em}
+.tt3{font-family:var(--serif);font-style:italic;font-size:13px;color:rgba(255,246,230,.62);margin-top:8px}
 
 </style>
 </head>
@@ -811,21 +812,22 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
     <svg id="bowsvg" viewBox="0 0 420 420" aria-label="Bow and arrow">
       <defs>
         <radialGradient id="bglow">
-          <stop offset="0" stop-color="#ff8fa8" stop-opacity=".5"/>
-          <stop offset="1" stop-color="#ff8fa8" stop-opacity="0"/>
+          <stop offset="0" stop-color="#ffd9a0" stop-opacity=".26"/>
+          <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
         </radialGradient>
       </defs>
-      <circle cx="210" cy="150" r="118" fill="url(#bglow)"/>
+      <circle cx="210" cy="150" r="126" fill="url(#bglow)"/>
       <g transform="translate(210,150) scale(6.2)">
-        <path id="bowHeart" d="M0 6 C-7 0 -7 -7 -2.6 -7 C-0.9 -7 0 -5.6 0 -4.6 C0 -5.6 0.9 -7 2.6 -7 C7 -7 7 0 0 6 Z" fill="#e03a4e"/>
+        <path id="bowHeart" d="M0 6 C-7 0 -7 -7 -2.6 -7 C-0.9 -7 0 -5.6 0 -4.6 C0 -5.6 0.9 -7 2.6 -7 C7 -7 7 0 0 6 Z"
+              fill="none" stroke="#e0a94a" stroke-width="0.85"/>
       </g>
-      <path id="bowArc" d="M80 270 Q40 320 80 370" fill="none" stroke="#c98a4a" stroke-width="6" stroke-linecap="round"/>
-      <polyline id="bowStr" points="80,270 80,320 80,370" fill="none" stroke="#f0d9b8" stroke-width="2"/>
+      <path id="bowArc" d="M80 270 Q40 320 80 370" fill="none" stroke="#e0a94a" stroke-width="2.4" stroke-linecap="round"/>
+      <polyline id="bowStr" points="80,270 80,320 80,370" fill="none" stroke="#f7dfae" stroke-width="1"/>
       <g id="arrowG" transform="translate(80,320) rotate(-52)">
-        <line x1="0" y1="0" x2="150" y2="0" stroke="#e8c9a0" stroke-width="3"/>
-        <path d="M0 0 l-18 -10 v20 z" fill="#ff9db1"/>
+        <line x1="0" y1="0" x2="150" y2="0" stroke="#f7dfae" stroke-width="1.6"/>
+        <path d="M0 0 l-16 -8 v16 z" fill="#d98a9e" opacity=".85"/>
         <path d="M0 6 C-7 0 -7 -7 -2.6 -7 C-0.9 -7 0 -5.6 0 -4.6 C0 -5.6 0.9 -7 2.6 -7 C7 -7 7 0 0 6 Z"
-              fill="#e03a4e" transform="translate(152,0) scale(1.5)"/>
+              fill="#e0a94a" transform="translate(152,0) scale(1.2)"/>
       </g>
     </svg>
     <div class="bowmeter"><i id="bowfill"></i></div>
@@ -2832,11 +2834,11 @@ function initBow(){
     heart.classList.add("hit");
     fl.classList.add("on");
     r1.classList.add("on"); r2.classList.add("on");
-    confetti(W / 2, H * 0.36, { n: 90, power: 10 });
+    confetti(W / 2, H * 0.36, { n: 26, power: 6 });
     haptic([16, 40, 16]);
     setTimeout(function(){ fl.classList.remove("on"); }, 300);
     setTimeout(function(){ r1.classList.remove("on"); r2.classList.remove("on"); }, 1100);
-    setTimeout(function(){ heart.classList.remove("hit"); }, 800);
+    setTimeout(function(){ heart.classList.remove("hit"); }, 1200);
     setTimeout(function(){
       wish.classList.add("on");
       typeInto(w1, "make a wish...", 55);
@@ -2911,9 +2913,9 @@ function buildTree(){
   var canopy = el("g", { "class": "tcanopy" });
   svg.appendChild(canopy);
 
-  var COLORS = ["#FF6B9D", "#FF4757", "#FFB8D1", "#FFD93D", "#ff8f6b"];
+  var COLORS = ["#e0a94a", "#f7dfae", "#d98a9e", "#c98a4a", "#f2e2c4"];
   var HEART = "M0 6 C-7 0 -7 -7 -2.6 -7 C-0.9 -7 0 -5.6 0 -4.6 C0 -5.6 0.9 -7 2.6 -7 C7 -7 7 0 0 6 Z";
-  var n = REDUCED ? 60 : 190;
+  var n = REDUCED ? 70 : 220;
   for(var i = 0; i < n; i++){
     var t = Math.random() * Math.PI * 2;
     var r = Math.sqrt(Math.random());            /* fills the inside, not just the outline */
@@ -2921,7 +2923,7 @@ function buildTree(){
     var hy = r * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
     var px = 200 + hx * 8.2 + (Math.random() * 14 - 7);
     var py = 152 - hy * 8.2 + (Math.random() * 14 - 7);
-    var sz = 0.5 + Math.random() * 0.7;
+    var sz = 0.3 + Math.random() * 0.45;
     var g = el("g", { "class": "th" });
     var p = el("path", { d: HEART, fill: COLORS[(Math.random() * COLORS.length) | 0],
       transform: "translate(" + px.toFixed(1) + "," + py.toFixed(1) + ") rotate(" + (Math.random() * 50 - 25).toFixed(0) + ") scale(" + sz.toFixed(2) + ")" });
