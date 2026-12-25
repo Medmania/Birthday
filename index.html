@@ -738,18 +738,6 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 </div></section>
 
 <!-- wrapped -->
-<section class="ch" id="wrapped"><div class="wrap">
-  <div class="eyebrow rv">saal bhar ka hisaab</div>
-  <h2 class="ttl rv" style="--d:.1s"><span class="herName">Nikita</span>, Wrapped</h2>
-  <div class="story rv" id="story" style="--d:.2s">
-    <div class="seg" id="storySeg"></div>
-    <div id="storySlides"></div>
-    <button class="stap sprev" id="sprev" aria-label="previous"></button>
-    <button class="stap snext" id="snext" aria-label="next"></button>
-  </div>
-  <div class="tapnote">tap the card</div>
-</div></section>
-
 <!-- 6 confessions -->
 <section class="ch" id="confessions"><div class="wrap">
   <div class="eyebrow rv">jo maine kabhi kaha hi nahi</div>
@@ -830,18 +818,30 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
     <svg id="bowsvg" viewBox="0 0 420 420" aria-label="Bow and arrow">
       <defs>
         <radialGradient id="bglow">
-          <stop offset="0" stop-color="#ffd9a0" stop-opacity=".26"/>
+          <stop offset="0" stop-color="#ffd9a0" stop-opacity=".22"/>
           <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
         </radialGradient>
+        <radialGradient id="bheart" cx="35%" cy="30%" r="75%">
+          <stop offset="0" stop-color="#ffe9c4" stop-opacity=".5"/>
+          <stop offset=".55" stop-color="#c99b56" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#7a5a2a" stop-opacity=".05"/>
+        </radialGradient>
       </defs>
-      <circle cx="210" cy="150" r="126" fill="url(#bglow)"/>
-      <g transform="translate(210,150) scale(6.2)">
+
+      <circle cx="310" cy="210" r="120" fill="url(#bglow)"/>
+
+      <!-- the heart sits where the arrow will land -->
+      <g transform="translate(310,210) scale(5.4)">
         <path id="bowHeart" d="M0 6 C-7 0 -7 -7 -2.6 -7 C-0.9 -7 0 -5.6 0 -4.6 C0 -5.6 0.9 -7 2.6 -7 C7 -7 7 0 0 6 Z"
-              fill="none" stroke="#e0a94a" stroke-width="0.85"/>
+              fill="url(#bheart)" stroke="#e0a94a" stroke-width="0.8"/>
       </g>
-      <path id="bowArc" d="M80 270 Q40 320 80 370" fill="none" stroke="#e0a94a" stroke-width="2.4" stroke-linecap="round"/>
-      <polyline id="bowStr" points="80,270 80,320 80,370" fill="none" stroke="#f7dfae" stroke-width="1"/>
-      <g id="arrowG" transform="translate(80,320) rotate(-52)">
+
+      <!-- bow: vertical limbs on the left, belly facing the target -->
+      <path id="bowArc" d="M90 120 Q45 210 90 300" fill="none" stroke="#e0a94a" stroke-width="2.4" stroke-linecap="round"/>
+      <polyline id="bowStr" points="90,120 90,210 90,300" fill="none" stroke="#f7dfae" stroke-width="1"/>
+
+      <!-- arrow: horizontal, pointing right at the heart -->
+      <g id="arrowG" transform="translate(90,210)">
         <line x1="0" y1="0" x2="150" y2="0" stroke="#f7dfae" stroke-width="1.6"/>
         <path d="M0 0 l-16 -8 v16 z" fill="#d98a9e" opacity=".85"/>
         <path d="M0 6 C-7 0 -7 -7 -2.6 -7 C-0.9 -7 0 -5.6 0 -4.6 C0 -5.6 0.9 -7 2.6 -7 C7 -7 7 0 0 6 Z"
@@ -1759,7 +1759,7 @@ var ioRv = ("IntersectionObserver" in window) ? new IntersectionObserver(functio
 $$(".rv").forEach(function(el){ if(ioRv) ioRv.observe(el); else el.classList.add("in"); });
 
 var hooked = {}, finaleVisible = false, finaleTimer = null;
-var hooks = { bow: initBow, tree: buildTree, chat: function(){ chatEnter(); }, wrapped: function(){ wrappedEnter(); }, stars: function(){}, balloons: riseBalloons, letterch: letterStart, coupons: buildScratch, finale: finaleEnter };
+var hooks = { bow: initBow, tree: buildTree, chat: function(){ chatEnter(); }, stars: function(){}, balloons: riseBalloons, letterch: letterStart, coupons: buildScratch, finale: finaleEnter };
 var ioHook = ("IntersectionObserver" in window) ? new IntersectionObserver(function(es){
   es.forEach(function(en){
     var id = en.target.id;
@@ -2657,42 +2657,6 @@ function lightAll(from){
   }, total);
 }
 
-/* ---- wrapped story ---- */
-var wr = { i: 0, timer: null, built: false, dur: 4400 };
-(function buildWrapped(){
-  var sl = $("#storySlides"), sg = $("#storySeg");
-  CONFIG.wrapped.forEach(function(s, i){
-    var d = document.createElement("div"); d.className = "slide";
-    d.style.background = "linear-gradient(160deg," + s.c[0] + "," + s.c[1] + ")";
-    var o1 = document.createElement("span"); o1.className = "orb"; o1.style.cssText = "width:150px;height:150px;right:-40px;top:" + (10 + i * 7) + "%;background:rgba(255,246,230,.18)";
-    var o2 = document.createElement("span"); o2.className = "orb"; o2.style.cssText = "width:90px;height:90px;left:-20px;bottom:" + (6 + i * 5) + "%;background:rgba(255,200,140,.22);animation-delay:-3s";
-    var k = document.createElement("div"); k.className = "s-k"; k.textContent = s.k;
-    var b = document.createElement("div"); b.className = "s-big"; b.textContent = s.big;
-    var u = document.createElement("div"); u.className = "s-sub"; u.textContent = s.sub;
-    d.appendChild(o1); d.appendChild(o2); d.appendChild(k); d.appendChild(b); d.appendChild(u); sl.appendChild(d);
-    var seg = document.createElement("b"); seg.innerHTML = "<i></i>"; seg.style.setProperty("--dur", wr.dur + "ms"); sg.appendChild(seg);
-  });
-  wr.built = true;
-})();
-function wrShow(i){
-  var n = CONFIG.wrapped.length; wr.i = (i + n) % n;
-  $$(".slide").forEach(function(s, k){ s.classList.toggle("on", k === wr.i); });
-  $$("#storySeg b").forEach(function(b, k){
-    b.classList.remove("act", "done");
-    if(k < wr.i) b.classList.add("done");
-  });
-  var act = $$("#storySeg b")[wr.i]; void act.offsetWidth; act.classList.add("act");
-  clearTimeout(wr.timer);
-  if(wr.i < n - 1) wr.timer = setTimeout(function(){ if(visMap.wrapped) wrShow(wr.i + 1); else wrShow(wr.i); }, wr.dur);
-  else wr.timer = setTimeout(function(){ confetti(W/2, H * .5, { n: 90, power: 10 }); sfx.sparkle(); }, 900);
-  sfx.tick(); haptic(6);
-}
-$("#snext").addEventListener("click", function(){ wrShow(wr.i + 1); });
-$("#sprev").addEventListener("click", function(){ wrShow(wr.i - 1); });
-var wrStarted = false;
-function wrappedEnter(){ wrStarted = true; wrShow(0); }
-visHandlers.wrapped = function(v){ if(!v) clearTimeout(wr.timer); else if(wrStarted) wrShow(wr.i); };
-
 /* ---- chai ---- */
 var cups = [], chai = { cur: 0, pouring: false, last: 0, sfxT: 0 };
 (function buildChai(){
@@ -2982,13 +2946,14 @@ function initBow(){
   if(!stage || stage._ready) return;
   stage._ready = true;
 
-  var BASE = "translate(80,320) rotate(-52) ";
+  var BASE = "translate(90,210) ";
+  var REST = "M90 120 Q45 210 90 300";
   var dragX = 0, dragging = false, startX = 0, fired = false, raf = 0;
 
   function draw(){
     var pull = dragX * 0.9;
-    str.setAttribute("points", "80,270 " + (80 + pull) + ",320 80,370");
-    arc.setAttribute("d", "M80 270 Q" + (40 + dragX * 0.15) + " 320 80 370");
+    str.setAttribute("points", "90,120 " + (90 + pull) + ",210 90,300");
+    arc.setAttribute("d", "M90 120 Q" + (45 + dragX * 0.12) + " 210 90 300");
     arrow.setAttribute("transform", BASE + "translate(" + dragX + ",0)");
     var pct = Math.min(100, Math.round(-dragX / 90 * 100));
     fill.style.width = pct + "%";
@@ -3009,15 +2974,14 @@ function initBow(){
     })(t0);
   }
 
-  /* the bow snaps back: damped oscillation on string and limbs */
   function recoil(){
     var t0 = performance.now();
     (function step(now){
       var t = (now - t0) / 1000;
       if(t > 0.75){ draw(); return; }
       var amp = Math.exp(-t * 7) * Math.cos(t * 38);
-      str.setAttribute("points", "80,270 " + (80 + amp * 26).toFixed(1) + ",320 80,370");
-      arc.setAttribute("d", "M80 270 Q" + (40 + amp * 9).toFixed(1) + " 320 80 370");
+      str.setAttribute("points", "90,120 " + (90 + amp * 26).toFixed(1) + ",210 90,300");
+      arc.setAttribute("d", "M90 120 Q" + (45 + amp * 9).toFixed(1) + " 210 90 300");
       requestAnimationFrame(step);
     })(t0);
   }
@@ -3026,14 +2990,14 @@ function initBow(){
     fired = true;
     dragging = false;
     var from = dragX, t0 = performance.now(), trailT = 0;
-    var dist = 250 - from;
+    var dist = 158 - from;                 /* the tip ends at the heart */
     cancelAnimationFrame(raf);
     recoil();
     (function step(now){
       var p = Math.min(1, (now - t0) / 330);
-      var e = p * p;                       /* accelerating out of the bow */
+      var e = p * p;
       var x = from + dist * e;
-      var drop = 16 * e * e;               /* gravity: the shaft sags a little */
+      var drop = 10 * e * e;
       arrow.setAttribute("transform", BASE + "translate(" + x.toFixed(1) + "," + drop.toFixed(1) + ")");
       if(now - trailT > 45){
         trailT = now;
@@ -3046,7 +3010,7 @@ function initBow(){
   }
 
   function impact(){
-    var fl = $("#bowflash"), big = $("#bowbig"), r1 = $("#bowring"), r2 = $("#bowring2");
+    var fl = $("#bowflash"), r1 = $("#bowring"), r2 = $("#bowring2");
     heart.classList.add("hit");
     fl.classList.add("on");
     r1.classList.add("on"); r2.classList.add("on");
