@@ -53,10 +53,16 @@ main{position:relative;z-index:5}
 .music .eq{display:none}
 body.locked .music{opacity:0;pointer-events:none}
 .music:active{transform:scale(.95)}
+.wave{display:flex;align-items:center;gap:2px;height:18px;flex:0 0 auto}
+.wave i{width:2px;height:30%;border-radius:2px;background:var(--gold);opacity:.55}
+.music.on .wave i{animation:wv 1s ease-in-out infinite alternate}
+.music.on .wave i:nth-child(2n){animation-delay:.18s}
+.music.on .wave i:nth-child(3n){animation-delay:.34s}
+@keyframes wv{from{height:22%}to{height:100%}}
 .vinyl{width:26px;height:26px;border-radius:50%;flex:0 0 auto;position:relative;
   background:repeating-radial-gradient(circle at 50% 50%,#1a0a10 0 1.5px,#2a1018 1.5px 3px);border:1px solid rgba(232,192,122,.5)}
 .vinyl::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--gold)}
-.music.on .vinyl{animation:spin 3.4s linear infinite}
+
 @keyframes spin{to{transform:rotate(360deg)}}
 .eq{display:flex;align-items:flex-end;gap:2px;height:14px}
 .eq i{width:2px;background:var(--gold-soft);opacity:.4;height:4px;border-radius:2px}
@@ -98,7 +104,7 @@ body.locked .music{opacity:0;pointer-events:none}
 @keyframes halo{0%,100%{transform:scale(.94)}50%{transform:scale(1.08)}}
 .env-back{background:linear-gradient(135deg,#f0d9a8,#d9b478);border-radius:8px;box-shadow:0 24px 54px rgba(0,0,0,.5);z-index:1}
 .env .env-letter{inset:9% 7% auto 7%;height:82%;background:linear-gradient(#fdf6ea,#f3e4cf);border-radius:4px;display:grid;place-items:start center;
-  padding-top:16%;font-family:var(--hand);font-size:25px;color:#8a1f34;z-index:2;
+  padding-top:16%;font-family:var(--serif);font-style:italic;font-size:20px;color:#8a1f34;z-index:2;
   transition:transform 1.1s cubic-bezier(.3,1.15,.4,1) .6s}
 .env.open .env-letter{transform:translateY(-46%)}
 .env .env-front{background:linear-gradient(135deg,#ecd0a0,#d4ab6e);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:8px;z-index:3}
@@ -174,7 +180,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
   transition:opacity 1.4s ease .2s,transform 1.4s cubic-bezier(.2,.8,.2,1) .2s,filter 1.4s ease .2s}
 .hero.name-on .hero-name{opacity:1;transform:none;filter:none}
 @keyframes shine{to{background-position:-250% 0}}
-.hero-sub{margin:18px 0 0;font-family:var(--hand);font-size:25px;color:var(--dim);min-height:34px}
+.hero-sub{margin:18px 0 0;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--dim);min-height:34px;letter-spacing:.01em}
 .scrollhint{position:absolute;left:0;right:0;bottom:calc(22px + var(--safe-b));text-align:center;font-size:10px;letter-spacing:.26em;text-transform:uppercase;
   color:rgba(255,244,232,.6);opacity:0;transition:opacity 1s}
 .hero.hint-on .scrollhint{opacity:1}
@@ -251,7 +257,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 .flip .f,.flip .b{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;padding:7px;text-align:center}
 .flip .f{border:1px solid rgba(232,192,122,.3);background:linear-gradient(145deg,rgba(70,14,30,.9),rgba(30,6,16,.9));color:var(--gold-soft);font-family:var(--serif);font-size:23px}
 .flip .f small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.2em;color:rgba(255,244,232,.45);margin-top:2px}
-.flip .b{transform:rotateY(180deg);background:#fdf6ea;color:#5a2530;font-family:var(--hand);font-size:18px;line-height:1.08;font-weight:600}
+.flip .b{transform:rotateY(180deg);background:#fdf6ea;color:#5a2530;font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.25;font-weight:400}
 .flip.open:nth-child(2n) .in3{transform:rotateY(180deg) rotateZ(1.5deg)}
 
 /* ---- confessions ---- */
@@ -336,7 +342,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
   background:linear-gradient(155deg,#5a1020,#8a2418 55%,#c2571d);border:1px solid rgba(232,192,122,.6);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 60px rgba(240,161,58,.18);
   transition:transform .18s ease-out;overflow:hidden}
 .card3d::before{content:"";position:absolute;inset:8px;border:1px solid rgba(232,192,122,.45);border-radius:14px;pointer-events:none}
-.card3d .shine{position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,25%),rgba(255,236,190,.4),transparent 55%);mix-blend-mode:screen;pointer-events:none}
+.card3d .shine{position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,25%),rgba(255,236,190,.18),transparent 60%);mix-blend-mode:screen;pointer-events:none}
 .card3d .cm{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;opacity:.16;pointer-events:none}
 .card3d .cm svg{width:100%;height:100%;animation:slowspin 70s linear infinite}
 .card3d > *:not(.shine):not(.cm){position:relative}
@@ -344,7 +350,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 .card3d .c2{font-size:10px;letter-spacing:.3em;color:rgba(255,246,230,.7);margin-top:10px}
 .card3d .c3{font-family:var(--serif);font-style:italic;font-size:54px;line-height:1.1;color:#fff8f0;margin:6px 0 14px;text-shadow:0 4px 24px rgba(0,0,0,.35)}
 .card3d .c4{font-family:var(--serif);font-size:13.5px;line-height:1.6;color:rgba(255,244,232,.92);max-width:210px}
-.card3d .c5{font-family:var(--hand);font-size:28px;color:var(--gold-soft);margin-top:14px}
+.card3d .c5{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--gold-soft);margin-top:14px}
 .card3d .c6{font-family:var(--deva);font-size:12px;color:rgba(240,161,58,.9);margin-top:10px}
 
 .toast{position:fixed;left:50%;bottom:calc(80px + var(--safe-b));transform:translate(-50%,16px);z-index:100;background:rgba(28,8,16,.92);border:1px solid rgba(232,192,122,.3);
@@ -497,7 +503,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 }
 .cp-blink{animation:cpBlink 5.5s steps(1) infinite}
 @keyframes cpBlink{0%,96%,100%{opacity:1}97%,99%{opacity:.15}}
-.cp-note{font-family:var(--hand);font-size:22px;color:var(--gold-soft);margin-top:10px;line-height:1.3}
+.cp-note{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--gold-soft);margin-top:10px;line-height:1.5}
 /* ---------- memory overlay ---------- */
 #mem{position:fixed;inset:0;z-index:95;display:none;background:rgba(8,1,5,.975);overflow:auto;
   padding:calc(24px + var(--safe-t)) 18px calc(24px + var(--safe-b))}
@@ -537,7 +543,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 #secret .box{max-width:340px;text-align:center;border:1px solid rgba(232,192,122,.35);border-radius:18px;
   padding:28px 22px;background:linear-gradient(160deg,rgba(90,16,32,.92),rgba(28,6,16,.96))}
 #secret .k{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:rgba(232,192,122,.75);margin-bottom:14px}
-#secret p{font-family:var(--hand);font-size:23px;line-height:1.5;margin:0;color:#fff6e6}
+#secret p{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.6;margin:0;color:#fff6e6}
 #secret .mx{margin-top:20px;background:none;border:1px solid rgba(232,192,122,.4);color:var(--gold-soft);
   border-radius:99px;padding:9px 20px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
 .cp-moon{cursor:pointer}
@@ -551,7 +557,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 .bowmeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8fa8,#e03a4e);transition:width .08s linear}
 .bowwish{opacity:0;transition:opacity .6s;margin-top:8px}
 .bowwish.on{opacity:1}
-.bowwish .w1{font-family:var(--hand);font-size:26px;color:#fff6e6;min-height:34px}
+.bowwish .w1{font-family:var(--serif);font-style:italic;font-size:22px;color:#fff6e6;min-height:34px}
 .bowwish .w2{font-size:13.5px;color:rgba(255,246,230,.85);margin-top:6px}
 .bowflash{position:fixed;inset:0;background:#C1272D;opacity:0;pointer-events:none;z-index:80;transition:opacity .28s}
 .bowflash.on{opacity:1}
@@ -608,7 +614,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 <div class="topbar"><i id="bar"></i></div>
 
 <button class="music" id="music" aria-label="Toggle music">
-  <span class="vinyl"></span>
+  <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
   <span class="eq"><i></i><i></i><i></i><i></i></span>
   <span class="lbl" id="musiclbl">tum se hi</span>
 </button>
@@ -667,7 +673,6 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
   <div class="scrollhint">scroll<i></i></div>
 </section>
 
-<div class="marq" id="mq1" aria-hidden="true"><div class="marq-in"></div></div>
 
 <!-- 1 quiz -->
 <section class="ch" id="quiz"><div class="wrap">
@@ -701,7 +706,6 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 </div></section>
 
 <!-- numbers -->
-<div class="marq m2" id="mq2" aria-hidden="true"><div class="marq-in"></div></div>
 
 <!-- chat -->
 <section class="ch" id="chat"><div class="wrap">
@@ -2467,41 +2471,6 @@ var ioVis = ("IntersectionObserver" in window) ? new IntersectionObserver(functi
   });
 }, { rootMargin: "120px 0px" }) : null;
 $$("main .ch, main .marq").forEach(function(el){ if(ioVis) ioVis.observe(el); else el.classList.add("vis"); });
-
-/* ---- marquee ribbons, speed follows scroll ---- */
-var mqRun = false, mqLast = 0, velSmooth = 0;
-(function buildMarquee(){
-  $$(".marq").forEach(function(m, k){
-    var inn = $(".marq-in", m);
-    function one(){
-      var h = ""; CONFIG.marquee.forEach(function(w){ h += "<span>" + w + "</span><i>\u2726</i>"; }); return h;
-    }
-    inn.innerHTML = one();
-    var o = { wrap: m, el: inn, sw: 0, x: 0, dir: k % 2 ? 1 : -1, vis: false, rot: k % 2 ? 1.6 : -2 };
-    function measure(){
-      inn.innerHTML = one(); o.sw = inn.scrollWidth;
-      var n = Math.ceil((W * 2) / Math.max(1, o.sw)) + 1, h = ""; for(var i = 0; i < n; i++) h += one();
-      inn.innerHTML = h;
-    }
-    measure();
-    if(document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-    MQ.push(o);
-  });
-})();
-function mqStart(){ if(!mqRun){ mqRun = true; mqLast = performance.now(); requestAnimationFrame(mqLoop); } }
-function mqLoop(ts){
-  var dt = Math.min(50, ts - mqLast) / 1000, any = false; mqLast = ts;
-  velSmooth += (velTarget - velSmooth) * .15; velTarget *= .86;
-  var sk = Math.max(-8, Math.min(8, -velSmooth * .25));
-  MQ.forEach(function(m){
-    if(!m.vis) return; any = true;
-    m.x += m.dir * (38 + Math.min(420, Math.abs(velSmooth) * 22)) * dt;
-    if(m.sw){ if(m.x <= -m.sw) m.x += m.sw; if(m.x > 0) m.x -= m.sw; }
-    m.el.style.transform = "translate3d(" + m.x.toFixed(1) + "px,0,0)";
-    m.wrap.style.transform = "rotate(" + m.rot + "deg) skewX(" + sk.toFixed(2) + "deg)";
-  });
-  if(any) requestAnimationFrame(mqLoop); else mqRun = false;
-}
 
 /* ---- numbers ---- */
 (function buildNumbers(){
