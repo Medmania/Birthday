@@ -985,12 +985,75 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  if(THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   var scene = new THREE.Scene();
-  var cam = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, .1, 80);
+  scene.fog = new THREE.FogExp2(0x0a0709, .028);
+  var cam = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, .1, 90);
   cam.position.set(0, 0, 15);
 
-  /* soft round glow sprite */
+  /* ---- lights: one warm key, one cold fill ---- */
+  scene.add(new THREE.AmbientLight(0x2a2018, .9));
+  var key = new THREE.PointLight(0xffb066, 2.2, 40, 2);
+  key.position.set(0, 0, 8);
+  scene.add(key);
+
+  /* ---- shared brass material (PBR) ---- */
+  var brass = new THREE.MeshStandardMaterial({ color: 0xc99b56, metalness: .92, roughness: .28, transparent: true, opacity: .55 });
+  var glass = new THREE.MeshStandardMaterial({ color: 0xe6c88a, metalness: .1, roughness: .08, transparent: true, opacity: .14 });
+  var flameMat = new THREE.MeshBasicMaterial({ color: 0xffb066 });
+
+  /* ---- set pieces, placed along a rail the camera travels down ---- */
+  var rail = new THREE.Group();
+  scene.add(rail);
+
+  function at(y){ var g = new THREE.Group(); g.position.y = y; rail.add(g); return g; }
+
+  /* 0 · hero: a slow brass ring */
+  var ring = at(0);
+  ring.visible = false;
+
+  /* 1 · gallery: floating glass plates in a shallow arc */
+  var gal = at(-9);
+  gal.position.z = -2;
+  for(var i = 0; i < 5; i++){
+    var p = new THREE.Mesh(new THREE.BoxGeometry(1.7, 2.2, .06), glass);
+    var a = (i - 2) * .42;
+    p.position.set(Math.sin(a) * 5.2, 0, Math.cos(a) * 2.2 - 3.4);
+    p.rotation.y = -a * .7;
+    gal.add(p);
+  }
+
+  /* 2 · diyas: five flames on a dark line, each with its own warm glow */
+  var diya = at(-18);
+  for(var j = 0; j < 5; j++){
+    var f = new THREE.Mesh(new THREE.SphereGeometry(.16, 10, 10), flameMat);
+    f.position.set((j - 2) * 1.5, 0, 0);
+    f.userData.ph = Math.random() * 6.28;
+    diya.add(f);
+  }
+  var diyaLight = new THREE.PointLight(0xff9a3c, 1.6, 16, 2);
+  diyaLight.position.set(0, .4, 2); diya.add(diyaLight);
+
+  /* 3 · lantern: one sky lantern rising far behind */
+  var lantern = at(-27);
+  var body = new THREE.Mesh(new THREE.CylinderGeometry(.5, .32, .9, 14, 1, true), glass);
+  lantern.add(body);
+  var core = new THREE.Mesh(new THREE.SphereGeometry(.2, 10, 10), flameMat);
+  core.position.y = -.1; lantern.add(core);
+
+  /* 4 · finale: a wide ring of small sparks */
+  var fin = at(-36);
+  for(var k = 0; k < 40; k++){
+    var s = new THREE.Mesh(new THREE.SphereGeometry(.05, 6, 6), flameMat);
+    var ang = (k / 40) * Math.PI * 2;
+    s.position.set(Math.cos(ang) * 4.6, Math.sin(ang) * 2.4, Math.sin(ang * 2) * 1.2);
+    fin.add(s);
+  }
+
+  /* ---- embers (kept from the first version) ---- */
   function sprite(){
     var c = document.createElement("canvas"); c.width = c.height = 64;
     var g = c.getContext("2d");
@@ -1001,28 +1064,26 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
     g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
     return new THREE.CanvasTexture(c);
   }
-
-  var N = innerWidth < 480 ? 520 : 760;
+  var N = innerWidth < 480 ? 420 : 620;
   var pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
   var vy = new Float32Array(N), ph = new Float32Array(N), sp = new Float32Array(N);
   var pal = [[.79,.61,.34],[.90,.78,.54],[.95,.92,.85],[.69,.45,.28],[.88,.63,.36]];
-
-  for(var i = 0; i < N; i++){
-    pos[i*3]   = (Math.random() - .5) * 34;
-    pos[i*3+1] = (Math.random() - .5) * 26;
-    pos[i*3+2] = (Math.random() - .5) * 22 - 2;
-    vy[i] = .012 + Math.random() * .03;
-    ph[i] = Math.random() * 6.28;
-    sp[i] = .3 + Math.random() * .9;
-    var c = pal[(Math.random() * pal.length) | 0];
-    col[i*3] = c[0]; col[i*3+1] = c[1]; col[i*3+2] = c[2];
+  for(var m = 0; m < N; m++){
+    pos[m*3] = (Math.random() - .5) * 34;
+    pos[m*3+1] = (Math.random() - .5) * 70;
+    pos[m*3+2] = (Math.random() - .5) * 22 - 2;
+    vy[m] = .012 + Math.random() * .03;
+    ph[m] = Math.random() * 6.28;
+    sp[m] = .3 + Math.random() * .9;
+    var c2 = pal[(Math.random() * pal.length) | 0];
+    col[m*3] = c2[0]; col[m*3+1] = c2[1]; col[m*3+2] = c2[2];
   }
   var geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
   var mat = new THREE.PointsMaterial({
-    size: .22, map: sprite(), transparent: true, depthWrite: false,
-    blending: THREE.AdditiveBlending, vertexColors: true, opacity: .9, sizeAttenuation: true
+    size: .2, map: sprite(), transparent: true, depthWrite: false,
+    blending: THREE.AdditiveBlending, vertexColors: true, opacity: .85, sizeAttenuation: true
   });
   var cloud = new THREE.Points(geo, mat);
   scene.add(cloud);
@@ -1035,16 +1096,18 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
   resize();
   addEventListener("resize", resize, { passive: true });
 
-  /* scroll + pointer drive the camera a little — depth, not spectacle */
+  /* ---- scroll drives the camera down the rail ---- */
   var scrollP = 0, mx = 0, my = 0, tx = 0, ty = 0;
-  addEventListener("scroll", function(){
+  function readScroll(){
     var h = document.documentElement.scrollHeight - innerHeight;
     scrollP = h > 0 ? Math.min(1, Math.max(0, (window.pageYOffset || 0) / h)) : 0;
-  }, { passive: true });
+  }
+  addEventListener("scroll", readScroll, { passive: true });
   addEventListener("pointermove", function(e){
     tx = (e.clientX / innerWidth - .5) * 2;
     ty = (e.clientY / innerHeight - .5) * 2;
   }, { passive: true });
+  readScroll();
 
   var last = performance.now(), running = true;
   document.addEventListener("visibilitychange", function(){
@@ -1057,21 +1120,35 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
     var dt = Math.min(50, now - last); last = now;
     var t = now / 1000;
 
-    /* embers rise slowly and sway */
     for(var i = 0; i < N; i++){
       pos[i*3+1] += vy[i] * dt * .06;
       pos[i*3] += Math.sin(t * .6 * sp[i] + ph[i]) * .0018 * dt;
-      if(pos[i*3+1] > 14) pos[i*3+1] = -14;
+      if(pos[i*3+1] > 35) pos[i*3+1] = -35;
     }
     geo.attributes.position.needsUpdate = true;
 
     mx += (tx - mx) * .05; my += (ty - my) * .05;
-    cam.position.x = mx * .9;
-    cam.position.y = -my * .6 + (scrollP - .5) * 4.5;
-    cam.position.z = 15 - scrollP * 3.2;
-    cam.lookAt(0, cam.position.y * .35, 0);
 
-    cloud.rotation.z = t * .006;
+    /* camera glides from set piece to set piece */
+    var camY = -scrollP * 40;
+    cam.position.x = mx * .9;
+    cam.position.y = camY - my * .6;
+    cam.position.z = 15 - Math.sin(scrollP * Math.PI) * 1.5;
+    cam.lookAt(0, camY, 0);
+
+    key.position.set(mx * 2, camY, 8);
+    cloud.position.y = camY;
+
+    ring.rotation.y = t * .07;
+
+    diya.children.forEach(function(f){
+      if(f.isMesh && f.geometry.type === "SphereGeometry"){
+        f.scale.setScalar(.85 + Math.sin(t * 7 + f.userData.ph) * .18);
+      }
+    });
+    diyaLight.intensity = 1.5 + Math.sin(t * 9) * .25;
+    lantern.position.y = -27 + Math.sin(t * .5) * .6;
+
     renderer.render(scene, cam);
     requestAnimationFrame(loop);
   }
@@ -1114,10 +1191,10 @@ var CONFIG = {
   /* drop your photos in a folder called photos/ next to this page, then fill src */
   timeline: [
     { src: "photos/p1.jpg", d: "25 May 2025", c: "Mussoorie. Hamari pehli trip, sirf hum dono. Trip kharab thi, jaldi wapas aana pada meri wajah se. Sorry \ud83d\ude2d" },
-    { src: "photos/p2.jpg", d: "", c: "Kuch description samajh nahi aaya, kya likhna hai \ud83e\udd72" },
-    { src: "photos/p3.jpg", d: "", c: "Kuch description samajh nahi aaya, kya likhna hai \ud83e\udd72" },
-    { src: "photos/p4.jpg", d: "21 Oct 2024", c: "Kuch description samajh nahi aaya, kya likhna hai \ud83e\udd72" },
-    { src: "photos/p5.jpg", d: "", c: "Kuch description samajh nahi aaya, kya likhna hai \ud83e\udd72" }
+    { src: "photos/p2.jpg", d: "", c: "Shop ke bahar wali selfie. Tum has rahi thi, main sirf dekh raha tha." },
+    { src: "photos/p3.jpg", d: "", c: "Jhumke pehne the us raat. Tum kehti ho tumne pose nahi kiya tha." },
+    { src: "photos/p4.jpg", d: "21 Oct 2024", c: "Metro Cafe, NDLS ke paas. Sheeshe ke saamne khade the aur jaane ka naam hi nahi le rahe the." },
+    { src: "photos/p5.jpg", d: "", c: "Teddy ghar aa gaya tha us raat. Tumne use poore raaste pakda rakha." }
   ],
 
   quiz: [
