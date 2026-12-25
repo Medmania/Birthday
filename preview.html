@@ -132,6 +132,8 @@ body.locked .music{opacity:0;pointer-events:none}
 
 /* ================= SECTIONS ================= */
 .ch{position:relative;min-height:100vh;min-height:100svh;padding:84px 22px 70px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.ch{perspective:1300px}
+.ch>.wrap{transform-style:preserve-3d;will-change:transform}
 .wrap{width:100%;max-width:430px;margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center}
 h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.25;letter-spacing:.005em}
 .lead{font-size:13px;line-height:1.6;color:var(--dim);margin:10px 0 0;max-width:320px}
@@ -1501,6 +1503,28 @@ function measure(){ maxScroll = Math.max(0, document.documentElement.scrollHeigh
 measure();
 window.addEventListener("resize", measure); window.addEventListener("load", measure);
 if(window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
+var depthEls = null, depthLast = null;
+function depthFx(){
+  if(REDUCED) return;
+  if(!depthEls){
+    depthEls = [];
+    var ws = document.querySelectorAll(".ch > .wrap");
+    for(var i = 0; i < ws.length; i++) depthEls.push(ws[i]);
+  }
+  var vh = window.innerHeight, best = null, bestP = 9;
+  for(var j = 0; j < depthEls.length; j++){
+    var w = depthEls[j], r = w.getBoundingClientRect();
+    if(r.bottom < 0 || r.top > vh) continue;
+    var p = (r.top + r.height / 2 - vh / 2) / vh;
+    if(Math.abs(p) < Math.abs(bestP)){ bestP = p; best = w; }
+  }
+  /* only the section you are looking at gets depth — cheap and steady */
+  if(depthLast && depthLast !== best) depthLast.style.transform = "";
+  depthLast = best;
+  if(!best) return;
+  var ap = Math.abs(bestP);
+  best.style.transform = "rotateX(" + (bestP * 4).toFixed(2) + "deg) translateZ(" + (-ap * 40).toFixed(1) + "px)";
+}
 function onScroll(){
   if(scTick) return; scTick = true;
   requestAnimationFrame(function(){
@@ -1515,6 +1539,7 @@ function onScroll(){
       mandalaEl.style.transform = "translate3d(0," + (y * .25).toFixed(1) + "px,0) scale(" + (1 + y / 2400).toFixed(3) + ")";
     }
     if(scrollFx) scrollFx();
+    depthFx();
     if(typeof mqStart === "function" && Math.abs(velTarget) > .5) mqStart();
   });
 }
@@ -2814,17 +2839,32 @@ function initBow(){
     })(t0);
   }
 
+  /* the bow snaps back: damped oscillation on string and limbs */
+  function recoil(){
+    var t0 = performance.now();
+    (function step(now){
+      var t = (now - t0) / 1000;
+      if(t > 0.75){ draw(); return; }
+      var amp = Math.exp(-t * 7) * Math.cos(t * 38);
+      str.setAttribute("points", "80,270 " + (80 + amp * 26).toFixed(1) + ",320 80,370");
+      arc.setAttribute("d", "M80 270 Q" + (40 + amp * 9).toFixed(1) + " 320 80 370");
+      requestAnimationFrame(step);
+    })(t0);
+  }
+
   function shoot(){
     fired = true;
     dragging = false;
     var from = dragX, t0 = performance.now(), trailT = 0;
+    var dist = 250 - from;
     cancelAnimationFrame(raf);
+    recoil();
     (function step(now){
       var p = Math.min(1, (now - t0) / 330);
-      var e = p * p;
-      var x = from + (250 - from) * e;
-      arrow.setAttribute("transform", BASE + "translate(" + x + ",0)");
-      str.setAttribute("points", "80,270 80,320 80,370");
+      var e = p * p;                       /* accelerating out of the bow */
+      var x = from + dist * e;
+      var drop = 16 * e * e;               /* gravity: the shaft sags a little */
+      arrow.setAttribute("transform", BASE + "translate(" + x.toFixed(1) + "," + drop.toFixed(1) + ")");
       if(now - trailT > 45){
         trailT = now;
         var r = arrow.getBoundingClientRect();
