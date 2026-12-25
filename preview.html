@@ -19,8 +19,8 @@
 
 <style>
 :root{
-  --ink:#fff6e6; --dim:rgba(255,242,222,.7);
-  --gold:#e0a94a; --gold-soft:#f7dfae; --marigold:#f0a13a;
+  --ink:#f0e6d2; --dim:rgba(240,230,210,.66);
+  --gold:#c99b56; --gold-soft:#e6c88a; --marigold:#c99b56;
   --serif:"Playfair Display",Georgia,"Times New Roman",serif;
   --hand:"Caveat","Segoe Script","Bradley Hand",cursive;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
@@ -34,7 +34,7 @@ body.locked{position:fixed;width:100%;height:100%;overflow:hidden}
 button{font-family:inherit}
 
 #bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#1e0510}
-#bgslide{position:absolute;left:0;top:0;width:100%;height:600%;will-change:transform;background:linear-gradient(168deg,#1c0410 0%,#3d0a1e 16%,#5c1030 33%,#77203f 50%,#8f2a4a 66%,#a83f5e 83%,#c56b83 100%)}
+#bgslide{position:absolute;left:0;top:0;width:100%;height:600%;will-change:transform;background:linear-gradient(168deg,#09070a 0%,#120b10 16%,#1c0d13 33%,#2a0d16 50%,#3a0e18 66%,#4a1a1c 83%,#6a3a1e 100%)}
 #amb{position:fixed;left:0;top:0;z-index:1;pointer-events:none}
 #fire{position:fixed;left:0;top:0;z-index:60;pointer-events:none}
 #conf{position:fixed;left:0;top:0;z-index:61;pointer-events:none}
@@ -561,7 +561,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 .bowflash.on{opacity:1}
 .bowbig{position:fixed;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;opacity:0;
   pointer-events:none;z-index:81;transform:scale(0)}
-.bowbig.on{animation:bowPop .75s cubic-bezier(.2,.9,.3,1.4) forwards}
+.bowbig.on{animation:bowPop .75s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes bowPop{0%{transform:scale(0);opacity:1}55%{transform:scale(1.4);opacity:1}100%{transform:scale(1);opacity:1}}
 .bowring{position:fixed;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;
   border:2px solid rgba(255,246,230,.8);opacity:0;pointer-events:none;z-index:80}
@@ -577,7 +577,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 #treesvg{width:100%;display:block;overflow:visible}
 .tdraw{stroke-dasharray:1;stroke-dashoffset:1;animation:tdraw 1.2s ease-in-out forwards}
 @keyframes tdraw{to{stroke-dashoffset:0}}
-.th{transform-box:fill-box;transform-origin:center;animation:thBloom .6s cubic-bezier(.2,.9,.3,1.4) both}
+.th{transform-box:fill-box;transform-origin:center;animation:thBloom .6s cubic-bezier(.22,1,.36,1) both}
 @keyframes thBloom{0%{transform:scale(0) rotate(-25deg);opacity:0}60%{transform:scale(1.3)}100%{transform:scale(1);opacity:1}}
 .tcanopy{transform-box:fill-box;transform-origin:50% 100%;animation:tsway 4s ease-in-out infinite}
 @keyframes tsway{0%,100%{transform:scale(1) rotate(-.5deg)}50%{transform:scale(1.025) rotate(.5deg)}}
@@ -590,6 +590,13 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 .tt2{font-family:var(--serif);font-size:31px;line-height:1.2;color:#f7dfae;margin-top:6px;letter-spacing:.01em}
 .tt3{font-family:var(--serif);font-style:italic;font-size:13px;color:rgba(255,246,230,.62);margin-top:8px}
 
+
+  /* film grain + vignette — the whole page sits behind glass */
+  .grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>")}
+  .vignette{position:fixed;inset:0;z-index:39;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+  @media (prefers-reduced-motion:reduce){.grain{display:none}}
 </style>
 </head>
 <body class="locked">
@@ -951,6 +958,8 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 </div></section>
 
 </main>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" id="grain" aria-hidden="true"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1323,7 +1332,7 @@ document.addEventListener("visibilitychange", function(){
 });
 
 /* ---- confetti ---- */
-var CONF_COLORS = ["#f0a13a", "#e2762b", "#f5c14e", "#ff7d8a", "#f7dfae", "#d98a9e", "#fff6e6", "#c93a5c", "#e0a94a"];
+var CONF_COLORS = ["#c99b56", "#e6c88a", "#a8763a", "#e0a94a", "#f0e6d2", "#b8481c", "#8a5a2a", "#d9a95e"];
 var confs = [], confRunning = false;
 function confetti(x, y, o){
   o = o || {};
@@ -1748,8 +1757,8 @@ renderQ();
 /* ============================================================
    balloons
    ============================================================ */
-var BAL_PAL = [["#ff8aa0","#c93a5c"],["#ffd27a","#e0952f"],["#ff9d6b","#c2481d"],["#f6d3da","#c9718a"],
-               ["#ffe3a6","#d9a95e"],["#ff7d8a","#a82a44"],["#ffb27a","#d9781f"],["#fbd7e0","#d98a9e"]];
+var BAL_PAL = [["#c99b56","#7a5a2a"],["#e6c88a","#a8763a"],["#d9a95e","#8a5a2a"],["#e8d8b8","#b09a6a"],
+               ["#e0a94a","#9a6a2a"],["#b8481c","#6a2410"],["#d9781f","#8a4a12"],["#c9b28a","#8a7a5a"]];
 var popped = 0, curType = null;
 setTimeout(function(){ var c = $("#count"); if(c) c.textContent = "0 of " + CONFIG.reasons.length; }, 0);
 (function buildBalloons(){
