@@ -921,7 +921,7 @@ h2.ttl{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-hei
 <section class="ch" id="wheel"><div class="wrap">
   <div class="eyebrow rv">kismat ka chakkar</div>
   <h2 class="ttl rv" style="--d:.1s">Ek ghuma ke dekho</h2>
-  <div class="wheelwrap rv" style="--d:.2s"><div class="pointer"></div><div class="wheel" id="wheelEl"></div><button class="hub" id="spinBtn">SPIN</button></div>
+  <div class="wheelwrap rv" style="--d:.2s"><div class="pointer"></div><div class="wheel" id="wheelEl"></div><button class="hub" id="spinBtn" aria-label="Spin the wheel">SPIN</button></div>
   <div class="prize" id="prize"></div>
 </div></section>
 
@@ -2828,23 +2828,39 @@ var wheelRot = 0, spinning = false;
   }
   for(var b = 0; b < 18; b++){ var q = pt(b * 20, 91); s += '<circle class="bulb" cx="' + q[0] + '" cy="' + q[1] + '" r="1.6" fill="#fff6e6"/>'; }
   $("#wheelEl").innerHTML = s + "</svg>";
-})();
-$("#spinBtn").addEventListener("click", function(){
-  if(spinning) return; spinning = true;
-  var n = CONFIG.wheel.length, seg = 360 / n, idx = (Math.random() * n) | 0;
-  var jitter = (Math.random() - .5) * seg * .6;
-  var base = Math.floor(wheelRot / 360) * 360;
-  wheelRot = base + 360 * 6 + (360 - (idx + .5) * seg) + jitter;
-  $("#prize").textContent = ""; haptic(12);
+  wheelRot = 360 - seg / 2;                 /* start with a slice centred under the pointer */
   $("#wheelEl").style.transform = "rotate(" + wheelRot + "deg)";
+})();
+var wheelSettled = null;
+function spinWheel(){
+  if(spinning) return;
+  spinning = true;
+  var n = CONFIG.wheel.length, seg = 360 / n, idx = (Math.random() * n) | 0;
+  var jitter = (Math.random() - .5) * seg * .5;      /* stays well inside the slice */
+  var base = Math.ceil(wheelRot / 360) * 360;
+  wheelRot = base + 360 * 6 - (idx + .5) * seg + jitter;
+  $("#prize").textContent = "";
+  haptic(12);
+  var el = $("#wheelEl");
+  el.style.transform = "rotate(" + wheelRot + "deg)";
+
   var t = 0, gap = 60;
   (function tick(){ t += gap; if(t > 5000) return; setTimeout(function(){ sfx.tick(); haptic(4); tick(); }, gap); gap *= 1.075; })();
-  setTimeout(function(){
+
+  function settle(){
+    if(wheelSettled !== idx){ wheelSettled = idx; }
     spinning = false;
     typeInto($("#prize"), "Tumhara inaam: " + CONFIG.wheel[idx].p, 28);
     confetti(W / 2, H * .45, { n: 100, power: 11 }); sfx.sparkle(); haptic([14, 30, 14]);
-  }, 5300);
-});
+  }
+  var done = false;
+  function once(){ if(done) return; done = true; el.removeEventListener("transitionend", onEnd); settle(); }
+  function onEnd(e){ if(e.propertyName === "transform") once(); }
+  el.addEventListener("transitionend", onEnd);
+  setTimeout(once, 5400);                            /* fallback if transitionend never fires */
+}
+$("#spinBtn").addEventListener("click", spinWheel);
+$("#wheelEl").addEventListener("click", spinWheel);
 
 /* ---- smooth wheel scrolling on desktop (touch keeps its native momentum) ---- */
 (function smoothWheel(){
